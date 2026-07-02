@@ -1,0 +1,33 @@
+{
+  "name": "ai-discoverability-scanner",
+  "version": "1.0.0",
+  "description": "Score any e-commerce website for AI discoverability (crawlability, structured data, semantic discovery, agent-workflow readiness) and get a prioritized list of fixes.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "ai-scan": "./bin/scan.mjs"
+  },
+  "main": "./src/scanner.mjs",
+  "exports": {
+    ".": "./src/scanner.mjs"
+  },
+  "scripts": {
+    "scan": "node bin/scan.mjs",
+    "serve": "node server.mjs",
+    "start": "node server.mjs"
+  },
+  "keywords": [
+    "ai",
+    "seo",
+    "discoverability",
+    "ecommerce",
+    "agentic-commerce",
+    "gptbot",
+    "structured-data",
+    "audit"
+  ],
+  "license": "MIT",
+  "dependencies": {}
+}

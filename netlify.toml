@@ -1,0 +1,18 @@
+# Netlify configuration — static web UI + serverless scan API.
+#
+# The UI (web/) is a static site; the scan endpoint is a serverless function
+# so the whole thing deploys with no server to host.
+
+[build]
+  publish = "web"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# POST /api/scan → the scan function.
+[[redirects]]
+  from = "/api/scan"
+  to = "/.netlify/functions/scan"
+  status = 200
+  force = true

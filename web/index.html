@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Discoverability Scanner</title>
+  <meta name="description" content="Paste any e-commerce URL and get its AI-readiness score across crawlability, structured data, semantic discovery and agent-workflow readiness — plus a prioritized list of fixes." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo">AI Discoverability <span>Scanner</span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Is your store AI-discoverable?</h1>
+      <p>Paste any e-commerce URL. We crawl it the way ChatGPT, Gemini and Perplexity do — no JavaScript — and score how findable, understandable and buyable it is for AI agents.</p>
+    </div>
+    <div class="hero-search">
+      <input type="text" id="urlInput" placeholder="https://your-store.com" autocomplete="off" spellcheck="false" />
+      <button id="scanBtn">Scan</button>
+    </div>
+    <div class="sc-examples" id="examples">
+      <span class="sc-ex-label">Try:</span>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Loading -->
+    <div class="sc-loading" id="loading" hidden>
+      <div class="sc-spinner"></div>
+      <p id="loadingMsg">Crawling the site as an AI bot…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="error" hidden></div>
+
+    <!-- Results -->
+    <div id="results" hidden>
+      <!-- Score header -->
+      <section class="sc-scorecard">
+        <div class="sc-gauge" id="gauge">
+          <div class="sc-gauge-num"><span id="overall">0</span><small>/100</small></div>
+          <div class="sc-gauge-grade" id="grade">—</div>
+        </div>
+        <div class="sc-score-meta">
+          <h2 id="scanUrl">—</h2>
+          <p class="sc-sub" id="scanSub">—</p>
+          <div class="sc-agents" id="agents"></div>
+        </div>
+      </section>
+
+      <!-- Layers -->
+      <section class="sc-block">
+        <h3>Readiness by layer</h3>
+        <div id="layers" class="sc-bars"></div>
+      </section>
+
+      <!-- Categories -->
+      <section class="sc-block">
+        <h3>By category</h3>
+        <div id="groups" class="sc-bars"></div>
+      </section>
+
+      <!-- Recommendations -->
+      <section class="sc-block" id="recsBlock">
+        <h3>Approaches to raise the score <span class="sc-hint">priority order</span></h3>
+        <ol id="recs" class="sc-recs"></ol>
+      </section>
+
+      <!-- Warnings -->
+      <section class="sc-block" id="warnBlock" hidden>
+        <h3>Notes</h3>
+        <ul id="warnings" class="sc-warnings"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>AI Discoverability Scanner · scores crawlability, structured data, semantic discovery &amp; agent-workflow readiness</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
